@@ -1,0 +1,6 @@
+export const API_URL =
+  process.env.NEXT_PUBLIC_API_URL ?? "https://dummyjson.com";
+
+export const LIMITE_PRODUCTOS = 30;
+
+export const RETRASO_BUSQUEDA_MS = 300;
