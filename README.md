@@ -1,36 +1,21 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MarketLens
 
-## Getting Started
+MarketLens es una aplicación web que muestra un catálogo de productos obtenido de la API pública DummyJSON. Permite buscar y filtrar productos, ver el detalle de cada uno, iniciar sesión y simular la edición y eliminación de productos (los cambios no se guardan).
 
-First, run the development server:
+Está dirigida a estudiantes y desarrolladores que quieran ver un ejemplo sencillo de una app con Next.js (App Router) y TypeScript que consume una API externa.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Cómo ejecutar en local
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+(pendiente)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Variables de entorno
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+(pendiente)
 
-## Learn More
+## Vídeo de demostración
 
-To learn more about Next.js, take a look at the following resources:
+(pendiente)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Uso de IA
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+(pendiente)
