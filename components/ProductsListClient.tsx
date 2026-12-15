@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import FiltrosProductos from "./FiltrosProductos";
 import TarjetaProducto from "./TarjetaProducto";
-import { FILTROS_VACIOS } from "@/lib/constants";
+import { buscarProductos } from "@/lib/api";
+import { FILTROS_VACIOS, RETRASO_BUSQUEDA_MS } from "@/lib/constants";
 import { filterProducts } from "@/lib/filtros";
 import type { FiltrosProductos as ValoresFiltros } from "@/lib/filtros";
 import type { Product } from "@/lib/tipos";
@@ -14,10 +15,51 @@ type Props = { productosIniciales: Product[] };
 export default function ProductsListClient({ productosIniciales }: Props) {
   const [filtros, setFiltros] = useState<ValoresFiltros>(FILTROS_VACIOS);
   const [busqueda, setBusqueda] = useState("");
+  const [resultadosBusqueda, setResultadosBusqueda] = useState<Product[] | null>(
+    null,
+  );
+  const [cargando, setCargando] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  // Busca en la API tras una pausa; "cancelado" evita aplicar respuestas antiguas
+  useEffect(() => {
+    const texto = busqueda.trim();
+    if (texto === "") {
+      return;
+    }
+    let cancelado = false;
+    const temporizador = setTimeout(async () => {
+      setCargando(true);
+      setError(null);
+      try {
+        const resultados = await buscarProductos(texto);
+        if (!cancelado) {
+          setResultadosBusqueda(resultados);
+        }
+      } catch {
+        if (!cancelado) {
+          setError("No se pudo realizar la búsqueda. Inténtalo de nuevo.");
+        }
+      } finally {
+        if (!cancelado) {
+          setCargando(false);
+        }
+      }
+    }, RETRASO_BUSQUEDA_MS);
+    return () => {
+      cancelado = true;
+      clearTimeout(temporizador);
+    };
+  }, [busqueda]);
+
+  const hayBusqueda = busqueda.trim() !== "";
+  const listaBase = hayBusqueda
+    ? (resultadosBusqueda ?? productosIniciales)
+    : productosIniciales;
 
   const filteredProducts = useMemo(
-    () => filterProducts(productosIniciales, filtros, busqueda),
-    [productosIniciales, filtros, busqueda],
+    () => filterProducts(listaBase, filtros, busqueda),
+    [listaBase, filtros, busqueda],
   );
 
   const listaCategorias = useMemo(
@@ -41,6 +83,8 @@ export default function ProductsListClient({ productosIniciales }: Props) {
         onCambiarBusqueda={setBusqueda}
         onLimpiar={limpiarFiltros}
       />
+      {hayBusqueda && cargando && <p>Cargando...</p>}
+      {hayBusqueda && error && <p className="mensaje-error">{error}</p>}
       <p>
         Mostrando {filteredProducts.length} de {productosIniciales.length}{" "}
         productos
