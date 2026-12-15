@@ -4,3 +4,5 @@ export const API_URL =
 export const LIMITE_PRODUCTOS = 30;
 
 export const RETRASO_BUSQUEDA_MS = 300;
+
+export const FILTROS_VACIOS = { categoria: "", precioMin: "", precioMax: "" };
