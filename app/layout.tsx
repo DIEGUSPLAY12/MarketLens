@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CabeceraApp from "@/components/CabeceraApp";
 import { AuthProvider } from "@/context/AuthContext";
 import "./globals.css";
 
@@ -11,7 +12,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es">
       <body>
-        <AuthProvider>{children}</AuthProvider>
+        <AuthProvider>
+          <CabeceraApp />
+          <main>{children}</main>
+        </AuthProvider>
       </body>
     </html>
   );

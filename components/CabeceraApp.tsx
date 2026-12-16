@@ -1,0 +1,33 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/context/AuthContext";
+import { RUTA_LOGIN } from "@/lib/constants";
+
+// Cabecera con el título, el usuario y el acceso o cierre de sesión
+export default function CabeceraApp() {
+  const { state, dispatch } = useAuth();
+  const router = useRouter();
+
+  function cerrarSesion() {
+    dispatch({ type: "LOGOUT" });
+    router.push(RUTA_LOGIN);
+  }
+
+  return (
+    <header className="cabecera">
+      <Link href="/">MarketLens</Link>
+      {state.isAuthenticated && state.user ? (
+        <div>
+          <span>{state.user.firstName}</span>
+          <button type="button" onClick={cerrarSesion}>
+            Cerrar sesión
+          </button>
+        </div>
+      ) : (
+        <Link href={RUTA_LOGIN}>Iniciar sesión</Link>
+      )}
+    </header>
+  );
+}
