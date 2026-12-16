@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import AccionesProducto from "@/components/AccionesProducto";
 import { obtenerProductoPorId } from "@/lib/api";
 
 type Props = { params: Promise<{ id: string }> };
@@ -30,6 +31,7 @@ export default async function PaginaProducto({ params }: Props) {
       <p>Valoración: {producto.rating}</p>
       <p>Stock: {producto.stock}</p>
       <p>{producto.description}</p>
+      <AccionesProducto producto={producto} />
     </article>
   );
 }
