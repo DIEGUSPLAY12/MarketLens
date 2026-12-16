@@ -7,6 +7,11 @@ type OpcionesFetch = RequestInit & { next?: { revalidate?: number } };
 
 const CABECERA_JSON = { "Content-Type": "application/json" };
 
+// Obtiene el texto de un error desconocido
+export function getTextoError(error: unknown): string {
+  return error instanceof Error ? error.message : "Ha ocurrido un error inesperado";
+}
+
 // Hace el fetch y devuelve el JSON; lanza un error en español si falla
 async function pedirJson<T>(url: string, opciones?: OpcionesFetch): Promise<T> {
   const respuesta = await fetch(url, opciones);
