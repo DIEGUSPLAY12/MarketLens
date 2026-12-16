@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
-import { editarProducto, eliminarProducto } from "@/lib/api";
+import { editarProducto, eliminarProducto, getTextoError } from "@/lib/api";
 import { RETRASO_MENSAJE_MS } from "@/lib/constants";
 import type { Product } from "@/lib/tipos";
 
@@ -14,11 +14,6 @@ type Props = { producto: Product };
 function esNumeroValido(texto: string): boolean {
   const numero = Number(texto);
   return texto.trim() !== "" && Number.isFinite(numero) && numero >= 0;
-}
-
-// Obtiene el texto de un error desconocido
-function getTextoError(error: unknown): string {
-  return error instanceof Error ? error.message : "Ha ocurrido un error inesperado";
 }
 
 // Formulario de edición y botón de eliminación (solo con sesión iniciada)
