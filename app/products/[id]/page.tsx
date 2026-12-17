@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AccionesProducto from "@/components/AccionesProducto";
+import DatosProducto from "@/components/DatosProducto";
 import { obtenerProductoPorId } from "@/lib/api";
+import { RUTA_CATALOGO } from "@/lib/constants";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -17,7 +19,7 @@ export default async function PaginaProducto({ params }: Props) {
 
   return (
     <article className="contenedor">
-      <Link href="/" className="detalle-volver">
+      <Link href={RUTA_CATALOGO} className="boton-enlace detalle-volver">
         Volver al catálogo
       </Link>
       <div className="detalle">
@@ -30,10 +32,7 @@ export default async function PaginaProducto({ params }: Props) {
         />
         <div className="detalle-datos">
           <h1>{producto.title}</h1>
-          <p className="tarjeta-categoria">Categoría: {producto.category}</p>
-          <p className="precio precio-grande">Precio: ${producto.price}</p>
-          <p className="tarjeta-dato">Valoración: {producto.rating}</p>
-          <p className="tarjeta-dato">Stock: {producto.stock}</p>
+          <DatosProducto producto={producto} precioGrande />
           <p>{producto.description}</p>
         </div>
       </div>

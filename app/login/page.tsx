@@ -4,9 +4,10 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
-import { iniciarSesion } from "@/lib/api";
+import { getTextoError, iniciarSesion } from "@/lib/api";
+import { RUTA_CATALOGO } from "@/lib/constants";
 
-export default function LoginPage() {
+export default function PaginaLogin() {
   const [usuario, setUsuario] = useState("");
   const [clave, setClave] = useState("");
   const [cargando, setCargando] = useState(false);
@@ -27,9 +28,9 @@ export default function LoginPage() {
     try {
       const { user, token } = await iniciarSesion(usuario, clave);
       dispatch({ type: "LOGIN_SUCCESS", payload: { user, token } });
-      router.push("/");
+      router.push(RUTA_CATALOGO);
     } catch (fallo) {
-      setError(fallo instanceof Error ? fallo.message : "Error al iniciar sesión");
+      setError(getTextoError(fallo));
     } finally {
       setCargando(false);
     }

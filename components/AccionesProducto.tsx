@@ -5,7 +5,7 @@ import type { FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { editarProducto, eliminarProducto, getTextoError } from "@/lib/api";
-import { RETRASO_MENSAJE_MS } from "@/lib/constants";
+import { RETRASO_MENSAJE_MS, RUTA_CATALOGO } from "@/lib/constants";
 import type { Product } from "@/lib/tipos";
 
 type Props = { producto: Product };
@@ -26,16 +26,16 @@ export default function AccionesProducto({ producto }: Props) {
   const [guardando, setGuardando] = useState(false);
   const [eliminando, setEliminando] = useState(false);
   const [error, setError] = useState("");
-  const [mensaje, setMensaje] = useState("");
+  const [mensajeExito, setMensajeExito] = useState("");
 
   // Borra el mensaje de éxito pasados unos segundos
   useEffect(() => {
-    if (!mensaje) {
+    if (!mensajeExito) {
       return;
     }
-    const temporizador = setTimeout(() => setMensaje(""), RETRASO_MENSAJE_MS);
+    const temporizador = setTimeout(() => setMensajeExito(""), RETRASO_MENSAJE_MS);
     return () => clearTimeout(temporizador);
-  }, [mensaje]);
+  }, [mensajeExito]);
 
   if (!state.isAuthenticated || !state.token) {
     return null;
@@ -43,10 +43,14 @@ export default function AccionesProducto({ producto }: Props) {
   const token = state.token;
   const ocupado = guardando || eliminando;
 
+  function limpiarMensajes() {
+    setError("");
+    setMensajeExito("");
+  }
+
   async function manejarGuardado(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
-    setError("");
-    setMensaje("");
+    limpiarMensajes();
     if (!esNumeroValido(precio) || !esNumeroValido(stock)) {
       setError("El precio y el stock deben ser números válidos y no negativos");
       return;
@@ -58,7 +62,7 @@ export default function AccionesProducto({ producto }: Props) {
         { title: titulo, price: Number(precio), stock: Number(stock) },
         token,
       );
-      setMensaje("Producto actualizado (simulado)");
+      setMensajeExito("Producto actualizado (simulado)");
     } catch (fallo) {
       setError(getTextoError(fallo));
     } finally {
@@ -70,12 +74,11 @@ export default function AccionesProducto({ producto }: Props) {
     if (!window.confirm("¿Seguro que quieres eliminar este producto?")) {
       return;
     }
-    setError("");
-    setMensaje("");
+    limpiarMensajes();
     setEliminando(true);
     try {
       await eliminarProducto(producto.id, token);
-      router.push("/");
+      router.push(RUTA_CATALOGO);
     } catch (fallo) {
       setError(getTextoError(fallo));
       setEliminando(false);
@@ -88,15 +91,15 @@ export default function AccionesProducto({ producto }: Props) {
       <form className="acciones-formulario" onSubmit={manejarGuardado}>
         <label>
           Título
-          <input value={titulo} onChange={(e) => setTitulo(e.target.value)} />
+          <input value={titulo} onChange={(evento) => setTitulo(evento.target.value)} />
         </label>
         <label>
           Precio
-          <input value={precio} onChange={(e) => setPrecio(e.target.value)} />
+          <input value={precio} onChange={(evento) => setPrecio(evento.target.value)} />
         </label>
         <label>
           Stock
-          <input value={stock} onChange={(e) => setStock(e.target.value)} />
+          <input value={stock} onChange={(evento) => setStock(evento.target.value)} />
         </label>
         <button type="submit" disabled={ocupado}>
           {guardando ? "Guardando..." : "Guardar cambios"}
@@ -111,7 +114,7 @@ export default function AccionesProducto({ producto }: Props) {
         {eliminando ? "Eliminando..." : "Eliminar producto"}
       </button>
       {error && <p className="mensaje-error">{error}</p>}
-      {mensaje && <p className="mensaje-exito">{mensaje}</p>}
+      {mensajeExito && <p className="mensaje-exito">{mensajeExito}</p>}
     </section>
   );
 }

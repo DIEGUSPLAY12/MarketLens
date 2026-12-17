@@ -79,17 +79,21 @@ a {
 }
 
 /* ===== Botones ===== */
-button {
+button,
+.boton-enlace {
+  display: inline-block;
   padding: var(--espacio-s) var(--espacio-m);
   border: none;
   border-radius: var(--radio-s);
   background: var(--color-primario);
   color: #ffffff;
   font: inherit;
+  text-decoration: none;
   cursor: pointer;
 }
 
-button:hover {
+button:hover,
+.boton-enlace:hover {
   background: var(--color-primario-hover);
 }
 
