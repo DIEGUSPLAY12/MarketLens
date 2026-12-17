@@ -17,9 +17,11 @@ export default function CabeceraApp() {
 
   return (
     <header className="cabecera">
-      <Link href="/">MarketLens</Link>
+      <Link href="/" className="cabecera-titulo">
+        MarketLens
+      </Link>
       {state.isAuthenticated && state.user ? (
-        <div>
+        <div className="cabecera-usuario">
           <span>{state.user.firstName}</span>
           <button type="button" onClick={cerrarSesion}>
             Cerrar sesión

@@ -18,7 +18,7 @@ export default function TarjetaProducto({
 }: Props) {
   return (
     <article className="tarjeta">
-      <Link href={`/products/${producto.id}`}>
+      <Link href={`/products/${producto.id}`} className="tarjeta-enlace">
         <Image
           src={producto.thumbnail}
           alt={producto.title}
@@ -26,15 +26,16 @@ export default function TarjetaProducto({
           height={300}
           className="tarjeta-imagen"
         />
-        <h2>{producto.title}</h2>
+        <h2 className="tarjeta-titulo">{producto.title}</h2>
       </Link>
-      <p>Categoría: {producto.category}</p>
-      <p>Precio: ${producto.price}</p>
-      <p>Valoración: {producto.rating}</p>
-      <p>Stock: {producto.stock}</p>
+      <p className="tarjeta-categoria">Categoría: {producto.category}</p>
+      <p className="precio">Precio: ${producto.price}</p>
+      <p className="tarjeta-dato">Valoración: {producto.rating}</p>
+      <p className="tarjeta-dato">Stock: {producto.stock}</p>
       {puedeEliminar && (
         <button
           type="button"
+          className="boton-peligro"
           onClick={() => onEliminar?.(producto.id)}
           disabled={eliminando}
         >

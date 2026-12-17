@@ -84,7 +84,8 @@ export default function AccionesProducto({ producto }: Props) {
 
   return (
     <section className="acciones">
-      <form onSubmit={manejarGuardado}>
+      <h2>Gestionar producto</h2>
+      <form className="acciones-formulario" onSubmit={manejarGuardado}>
         <label>
           Título
           <input value={titulo} onChange={(e) => setTitulo(e.target.value)} />
@@ -101,11 +102,16 @@ export default function AccionesProducto({ producto }: Props) {
           {guardando ? "Guardando..." : "Guardar cambios"}
         </button>
       </form>
-      <button type="button" onClick={manejarEliminacion} disabled={ocupado}>
+      <button
+        type="button"
+        className="boton-peligro acciones-eliminar"
+        onClick={manejarEliminacion}
+        disabled={ocupado}
+      >
         {eliminando ? "Eliminando..." : "Eliminar producto"}
       </button>
-      {error && <p className="error">{error}</p>}
-      {mensaje && <p className="mensaje">{mensaje}</p>}
+      {error && <p className="mensaje-error">{error}</p>}
+      {mensaje && <p className="mensaje-exito">{mensaje}</p>}
     </section>
   );
 }
