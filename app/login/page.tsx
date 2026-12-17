@@ -36,29 +36,35 @@ export default function LoginPage() {
   }
 
   return (
-    <main>
-      <h1>Iniciar sesión</h1>
-      <form onSubmit={manejarEnvio}>
-        <label htmlFor="usuario">Usuario</label>
-        <input
-          id="usuario"
-          type="text"
-          value={usuario}
-          onChange={(evento) => setUsuario(evento.target.value)}
-        />
-        <label htmlFor="clave">Contraseña</label>
-        <input
-          id="clave"
-          type="password"
-          value={clave}
-          onChange={(evento) => setClave(evento.target.value)}
-        />
-        {error && <p role="alert">{error}</p>}
-        <button type="submit" disabled={cargando}>
-          {cargando ? "Entrando..." : "Entrar"}
-        </button>
-      </form>
-      <p>Credenciales de prueba: emilys / emilyspass</p>
-    </main>
+    <div className="pagina-login">
+      <section className="login-tarjeta">
+        <h1>Iniciar sesión</h1>
+        <form onSubmit={manejarEnvio}>
+          <label htmlFor="usuario">Usuario</label>
+          <input
+            id="usuario"
+            type="text"
+            value={usuario}
+            onChange={(evento) => setUsuario(evento.target.value)}
+          />
+          <label htmlFor="clave">Contraseña</label>
+          <input
+            id="clave"
+            type="password"
+            value={clave}
+            onChange={(evento) => setClave(evento.target.value)}
+          />
+          {error && (
+            <p role="alert" className="mensaje-error">
+              {error}
+            </p>
+          )}
+          <button type="submit" disabled={cargando}>
+            {cargando ? "Entrando..." : "Entrar"}
+          </button>
+        </form>
+        <p className="login-ayuda">Credenciales de prueba: emilys / emilyspass</p>
+      </section>
+    </div>
   );
 }

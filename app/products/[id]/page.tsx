@@ -16,21 +16,27 @@ export default async function PaginaProducto({ params }: Props) {
   }
 
   return (
-    <article className="detalle">
-      <Link href="/">Volver al catálogo</Link>
-      <Image
-        src={producto.images[0] ?? producto.thumbnail}
-        alt={producto.title}
-        width={500}
-        height={500}
-        className="detalle-imagen"
-      />
-      <h1>{producto.title}</h1>
-      <p>Categoría: {producto.category}</p>
-      <p>Precio: ${producto.price}</p>
-      <p>Valoración: {producto.rating}</p>
-      <p>Stock: {producto.stock}</p>
-      <p>{producto.description}</p>
+    <article className="contenedor">
+      <Link href="/" className="detalle-volver">
+        Volver al catálogo
+      </Link>
+      <div className="detalle">
+        <Image
+          src={producto.images[0] ?? producto.thumbnail}
+          alt={producto.title}
+          width={500}
+          height={500}
+          className="detalle-imagen"
+        />
+        <div className="detalle-datos">
+          <h1>{producto.title}</h1>
+          <p className="tarjeta-categoria">Categoría: {producto.category}</p>
+          <p className="precio precio-grande">Precio: ${producto.price}</p>
+          <p className="tarjeta-dato">Valoración: {producto.rating}</p>
+          <p className="tarjeta-dato">Stock: {producto.stock}</p>
+          <p>{producto.description}</p>
+        </div>
+      </div>
       <AccionesProducto producto={producto} />
     </article>
   );

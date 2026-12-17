@@ -108,14 +108,14 @@ export default function ProductsListClient({ productosIniciales }: Props) {
         onCambiarBusqueda={setBusqueda}
         onLimpiar={limpiarFiltros}
       />
-      {hayBusqueda && cargando && <p>Cargando...</p>}
+      {hayBusqueda && cargando && <p className="mensaje-carga">Cargando...</p>}
       {hayBusqueda && error && <p className="mensaje-error">{error}</p>}
       {errorEliminacion && <p className="mensaje-error">{errorEliminacion}</p>}
-      <p>
+      <p className="contador-productos">
         Mostrando {filteredProducts.length} de {productosBase.length} productos
       </p>
       {filteredProducts.length === 0 ? (
-        <p>No se encontraron productos con esos filtros.</p>
+        <p className="mensaje-vacio">No se encontraron productos con esos filtros.</p>
       ) : (
         <section className="lista-productos">
           {filteredProducts.map((producto) => (
