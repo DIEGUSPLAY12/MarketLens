@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
-import { RUTA_LOGIN } from "@/lib/constants";
+import { RUTA_CATALOGO, RUTA_LOGIN } from "@/lib/constants";
 
 // Cabecera con el título, el usuario y el acceso o cierre de sesión
 export default function CabeceraApp() {
@@ -17,7 +17,7 @@ export default function CabeceraApp() {
 
   return (
     <header className="cabecera">
-      <Link href="/" className="cabecera-titulo">
+      <Link href={RUTA_CATALOGO} className="cabecera-titulo">
         MarketLens
       </Link>
       {state.isAuthenticated && state.user ? (
@@ -28,7 +28,9 @@ export default function CabeceraApp() {
           </button>
         </div>
       ) : (
-        <Link href={RUTA_LOGIN}>Iniciar sesión</Link>
+        <Link href={RUTA_LOGIN} className="boton-enlace">
+          Iniciar sesión
+        </Link>
       )}
     </header>
   );

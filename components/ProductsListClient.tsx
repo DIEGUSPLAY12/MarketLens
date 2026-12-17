@@ -24,7 +24,7 @@ export default function ProductsListClient({ productosIniciales }: Props) {
     null,
   );
   const [cargando, setCargando] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState("");
 
   // Busca en la API tras una pausa; "cancelado" evita aplicar respuestas antiguas
   useEffect(() => {
@@ -35,7 +35,7 @@ export default function ProductsListClient({ productosIniciales }: Props) {
     let cancelado = false;
     const temporizador = setTimeout(async () => {
       setCargando(true);
-      setError(null);
+      setError("");
       try {
         const resultados = await buscarProductos(texto);
         if (!cancelado) {

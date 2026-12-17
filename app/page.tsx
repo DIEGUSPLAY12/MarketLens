@@ -6,25 +6,28 @@ import type { Product } from "@/lib/tipos";
 // Revalidación ISR: la página se regenera como máximo cada 60 segundos
 export const revalidate = 60;
 
-export default async function Home() {
-  let productos: Product[];
+// Devuelve los productos del catálogo o null si la API falla
+async function cargarProductos(): Promise<Product[] | null> {
   try {
-    productos = await obtenerProductos(LIMITE_PRODUCTOS, revalidate);
+    return await obtenerProductos(LIMITE_PRODUCTOS, revalidate);
   } catch {
-    return (
-      <main className="contenedor">
-        <h1>Catálogo</h1>
+    return null;
+  }
+}
+
+export default async function PaginaCatalogo() {
+  const productos = await cargarProductos();
+
+  return (
+    <section className="contenedor">
+      <h1>Catálogo</h1>
+      {productos ? (
+        <ProductsListClient productosIniciales={productos} />
+      ) : (
         <p className="mensaje-error">
           No se pudieron cargar los productos. Inténtalo de nuevo más tarde.
         </p>
-      </main>
-    );
-  }
-
-  return (
-    <main className="contenedor">
-      <h1>Catálogo</h1>
-      <ProductsListClient productosIniciales={productos} />
-    </main>
+      )}
+    </section>
   );
 }

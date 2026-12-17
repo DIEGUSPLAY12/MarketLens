@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import DatosProducto from "./DatosProducto";
 import type { Product } from "@/lib/tipos";
 
 type Props = {
@@ -28,10 +29,7 @@ export default function TarjetaProducto({
         />
         <h2 className="tarjeta-titulo">{producto.title}</h2>
       </Link>
-      <p className="tarjeta-categoria">Categoría: {producto.category}</p>
-      <p className="precio">Precio: ${producto.price}</p>
-      <p className="tarjeta-dato">Valoración: {producto.rating}</p>
-      <p className="tarjeta-dato">Stock: {producto.stock}</p>
+      <DatosProducto producto={producto} />
       {puedeEliminar && (
         <button
           type="button"
