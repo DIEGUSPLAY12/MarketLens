@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import { useProductosLocales } from "@/context/ProductosLocalesContext";
 import { editarProducto, eliminarProducto, getTextoError } from "@/lib/api";
 import { RETRASO_MENSAJE_MS, RUTA_CATALOGO } from "@/lib/constants";
 import type { Product } from "@/lib/tipos";
@@ -19,6 +20,7 @@ function esNumeroValido(texto: string): boolean {
 // Formulario de edición y botón de eliminación (solo con sesión iniciada)
 export default function AccionesProducto({ producto }: Props) {
   const { state } = useAuth();
+  const { registrarEdicion, registrarEliminacion } = useProductosLocales();
   const router = useRouter();
   const [titulo, setTitulo] = useState(producto.title);
   const [precio, setPrecio] = useState(String(producto.price));
@@ -56,12 +58,11 @@ export default function AccionesProducto({ producto }: Props) {
       return;
     }
     setGuardando(true);
+    // Se guarda lo enviado por el usuario, no la respuesta de ejemplo de la API
+    const cambios = { title: titulo, price: Number(precio), stock: Number(stock) };
     try {
-      await editarProducto(
-        producto.id,
-        { title: titulo, price: Number(precio), stock: Number(stock) },
-        token,
-      );
+      await editarProducto(producto.id, cambios, token);
+      registrarEdicion(producto.id, cambios);
       setMensajeExito("Producto actualizado (simulado)");
     } catch (fallo) {
       setError(getTextoError(fallo));
@@ -78,6 +79,7 @@ export default function AccionesProducto({ producto }: Props) {
     setEliminando(true);
     try {
       await eliminarProducto(producto.id, token);
+      registrarEliminacion(producto.id);
       router.push(RUTA_CATALOGO);
     } catch (fallo) {
       setError(getTextoError(fallo));

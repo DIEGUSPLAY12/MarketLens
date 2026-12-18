@@ -8,7 +8,7 @@ export default function DatosProducto({ producto, precioGrande = false }: Props)
     <>
       <p className="tarjeta-categoria">Categoría: {producto.category}</p>
       <p className={precioGrande ? "precio precio-grande" : "precio"}>
-        Precio: ${producto.price}
+        Precio: {producto.price} €
       </p>
       <p className="tarjeta-dato">Valoración: {producto.rating}</p>
       <p className="tarjeta-dato">Stock: {producto.stock}</p>
