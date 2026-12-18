@@ -74,4 +74,4 @@ ChatGPT me sirvió para estructurar los prompts que iba a enviar a Claude. Con �
 
 Claude fue la herramienta que usé para el proyecto en sí. Lo utilicé para encontrar errores de código que me costaba localizar, y me fue guiando hasta llegar a una solución para corregirlos. También le pedí consejos sobre cómo estructurar correctamente el código y la arquitectura de archivos del proyecto.
 
-Fui revisando lo que me proponía para entender cada cambio y poder explicarlo.
+Fui revisando lo que me proponía para entender cada cambio y funcionamiento del proyecto.
