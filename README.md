@@ -64,7 +64,7 @@ Si `NEXT_PUBLIC_API_URL` no está definida, la aplicación usa `https://dummyjso
 
 ## Vídeo de demostración
 
-(pendiente)
+https://youtu.be/4vJE_j4fAGM
 
 ## Uso de IA
 
